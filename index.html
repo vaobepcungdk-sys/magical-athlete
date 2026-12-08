@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="light dark"/>
+<meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
 <title>Magical Athlete — Đua phép thuật</title>
 <style>
@@ -111,6 +111,105 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:10px}
 .onlineDot.on{background:#2a9d8f}
 .lobbySeat{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style id="theme-original-game">
+/* ===== ĐỒNG BỘ GIAO DIỆN BỘ GAME GỐC: nền đen · sọc cầu vồng · chữ chunky · ô màu phẳng ===== */
+:root{
+  --bg:#0a0a0c; --panel:#17171c; --panel2:#20202a; --ink:#f7f3ea; --muted:#c0b9a8; --line:#3b3b45;
+  --accent:#e63a2e; --accent2:#2f9be8; --gold:#f5c518; --silver:#c9d2dc; --bronze:#c97b3f;
+  --track-red:#e63a2e; --track-orange:#f07d1a; --track-yellow:#f5c518; --track-green:#3fae4a; --track-blue:#2f9be8; --track-purple:#7b4fd0; --track-pink:#f06ba8;
+  --rainbow:linear-gradient(90deg,#e63a2e 0 16.67%,#f07d1a 16.67% 33.34%,#f5c518 33.34% 50%,#3fae4a 50% 66.67%,#2f9be8 66.67% 83.34%,#7b4fd0 83.34% 100%);
+  --shadow:0 6px 0 rgba(0,0,0,.9),0 16px 30px rgba(0,0,0,.45);
+  --radius:18px;
+  color-scheme:dark;
+}
+body{background-color:#0a0a0c;background-image:radial-gradient(rgba(255,255,255,.055) 1.2px,transparent 1.4px);background-size:26px 26px;color:var(--ink)}
+h1,h2,h3,.logo,.nm,.rn,.roomCode,.die,.statusBar,.twistBar,button,.tag,.chip,table.score th{font-family:"Baloo 2","Segoe UI",system-ui,sans-serif}
+h2{color:#fff;text-shadow:2px 2px 0 #000;padding-left:15px;background-image:var(--rainbow);background-repeat:no-repeat;background-position:left center;background-size:7px 82%;letter-spacing:.01em}
+h3{color:#fff;letter-spacing:.01em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* Logo kiểu chữ hộp game: bong bóng trắng viền đen, bóng đổ cầu vồng */
+.logo{font-weight:800;text-transform:uppercase;color:#fff;font-size:clamp(2.2rem,7.5vw,4rem);line-height:1.04;margin:.35rem 0 .1rem;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000,7px 7px 0 var(--track-red),11px 11px 0 rgba(245,197,24,.9)}
+.rainbowBar{height:12px;max-width:540px;margin:14px auto 4px;border-radius:99px;background-image:var(--rainbow);border:2.5px solid #000;box-shadow:0 3px 0 #000}
+.hero p{color:#d8d1bf}
+.tag{background-image:var(--rainbow);color:#111;border:2.5px solid #000;box-shadow:0 3px 0 #000;text-shadow:0 1px 0 rgba(255,255,255,.55);font-weight:800;padding:.22rem .7rem}
+/* Nút chunky: bo lớn, viền đen dày, bóng cứng, màu phẳng tươi */
+button{background:#fff;color:#14100c;border:3px solid #0a0a0a;border-radius:14px;box-shadow:0 4px 0 #0a0a0a;font-weight:700;padding:.55rem 1.05rem}
+button:hover{border-color:#0a0a0a;transform:translateY(-1px);box-shadow:0 5px 0 #0a0a0a}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #0a0a0a}
+button.primary{background-color:var(--track-red);background-image:var(--rainbow);background-size:100% 7px;background-repeat:no-repeat;background-position:top center;color:#fff;border-color:#0a0a0a;text-shadow:1px 1px 0 rgba(0,0,0,.35);padding-top:.68rem}
+button.teal{background:var(--track-blue);color:#fff;border-color:#0a0a0a;text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+button:disabled{opacity:.38;filter:grayscale(.45);cursor:not-allowed;transform:none;box-shadow:0 2px 0 #0a0a0a}
+input[type="text"],select{background:#fff;color:#14100c;border:3px solid #0a0a0a;border-radius:12px;font-weight:600;box-shadow:0 3px 0 #0a0a0a}
+/* Panel / thẻ: khung sọc cầu vồng kiểu viền thẻ bài gốc trên nền đen */
+.card{background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--rainbow) border-box;border:3.5px solid transparent;border-radius:var(--radius);box-shadow:var(--shadow);color:var(--ink)}
+.card.sel{box-shadow:0 0 0 3px #fff,var(--shadow)}
+.card .small{color:var(--muted)}
+.card button{width:100%}
+.miniBoard{border:3px solid #0a0a0a;box-shadow:0 4px 0 #0a0a0a;border-radius:12px}
+#mapGrid .card h3{font-size:1.45rem;font-weight:800;color:#fff;-webkit-text-stroke:1px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000,3px 3px 0 rgba(230,58,46,.85)}
+.small{color:var(--muted)}
+.pill{color:var(--muted)}
+/* Phòng chờ */
+.roomCode{background:linear-gradient(#101014,#101014) padding-box,var(--rainbow) border-box;border:4px solid transparent;color:#fff;font-weight:800;text-shadow:2px 2px 0 #000;box-shadow:var(--shadow)}
+.lobbySeat{background:var(--panel);border:2.5px solid var(--line);border-radius:14px;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.85)}
+.onlineDot{border:2px solid #0a0a0a}
+.onlineDot.on{background:var(--track-green)}
+/* Thẻ nhân vật nhỏ (đội / tra cứu): mặt thẻ trắng, sọc cầu vồng trên đầu như thẻ gốc */
+.racerCell{background:#fff;color:#171310;border:3px solid #0a0a0a;border-radius:16px;box-shadow:0 4px 0 #0a0a0a;overflow:hidden}
+.racerCell::before{content:"";display:block;height:9px;background-image:var(--rainbow);border-bottom:2.5px solid #0a0a0a;margin:-8px -8px 8px}
+.racerCell:hover{border-color:#0a0a0a;transform:translateY(-1px)}
+.racerCell .rn{color:#171310;font-weight:800;font-size:1rem}
+.racerCell .rp{color:#c22e1f;font-weight:800}
+.racerCell .rt{color:#5d5344}
+.racerCell .small{color:#5d5344}
+.racerCell.mine{box-shadow:0 0 0 3px var(--track-blue),0 4px 0 #0a0a0a}
+.cardArt{border:2.5px solid #0a0a0a;border-radius:12px;background:#171310}
+.cardArtFull{border:4px solid #0a0a0a;border-radius:16px;box-shadow:0 6px 0 #0a0a0a}
+.chipFace{border:2.5px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+/* Bàn chơi */
+.boardWrap{background:linear-gradient(#101014,#101014) padding-box,var(--rainbow) border-box;border:4.5px solid transparent;border-radius:22px;box-shadow:var(--shadow);padding:10px}
+#boardInfo{color:#fff;font-family:"Baloo 2","Segoe UI",sans-serif;font-weight:800;letter-spacing:.02em;text-shadow:1.5px 1.5px 0 #000}
+.boardPhoto{border-radius:12px}
+.tokenFace{border:2.5px solid #fff}
+/* Thanh người chơi: khung kiểu thẻ bài gốc */
+.playersBar{gap:12px}
+.pcard{background:linear-gradient(var(--panel2),var(--panel2)) padding-box,var(--rainbow) border-box;border:3.5px solid transparent;border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.9);color:var(--ink)}
+.pcard .nm{font-weight:800;font-size:1.06rem;color:#fff}
+.pcard .small{color:var(--muted)}
+.pcard.turn{box-shadow:0 0 0 3.5px var(--gold),0 5px 0 rgba(0,0,0,.9)}
+/* Chip điểm vật lý: cúp vàng / rosette bạc / xu đồng */
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#14100c;border:2.5px solid #0a0a0a;border-radius:999px;padding:.14rem .55rem;font-size:.8rem;font-weight:800;box-shadow:0 2px 0 #0a0a0a;margin-right:5px;min-width:0}
+.chip svg{width:17px;height:17px;flex:none;display:block}
+.chip.g{background:#fff3c4}.chip.s{background:#eef2f6}.chip.b{background:#f7e3cd}
+/* Xúc xắc chunky theo màu người chơi */
+.die{border:4px solid #0a0a0a;border-radius:22px;box-shadow:0 6px 0 #0a0a0a,inset 0 0 0 3px rgba(255,255,255,.45),inset 0 -12px 0 rgba(0,0,0,.18);font-weight:800;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.5)}
+/* Thanh trạng thái & banner sự kiện */
+.statusBar{background:#fff;color:#14100c;border:3px solid #0a0a0a;border-radius:14px;box-shadow:0 4px 0 #0a0a0a;font-weight:700}
+.twistBar{background:linear-gradient(#221118,#221118) padding-box,var(--rainbow) border-box;border:3.5px solid transparent;color:#ffe9e4;box-shadow:var(--shadow);font-size:1rem;border-radius:16px}
+.choiceRow button{min-width:52px;font-size:1.05rem}
+/* Popup: mặt thẻ trắng viền đen + khung cầu vồng như thẻ bài gốc */
+.overlay{background:rgba(0,0,0,.76)}
+.modal{background:linear-gradient(#fffdf6,#fffdf6) padding-box,var(--rainbow) border-box;border:5px solid transparent;border-radius:22px;color:#171310;--ink:#171310;--muted:#5d5344;--line:#ded2ba;box-shadow:0 10px 0 rgba(0,0,0,.85),0 24px 60px rgba(0,0,0,.6)}
+.modal h2,.modal h3{color:#171310;text-shadow:none;background:none;padding-left:0}
+.modal .small{color:#5d5344}
+.modal button{background:#fff;color:#14100c;border-color:#0a0a0a}
+.modal button.primary{background:var(--track-red);color:#fff}
+.modal button.teal{background:var(--track-blue);color:#fff}
+.modal .tag{background-image:var(--rainbow);color:#111}
+.modal .kbd{background:#14100c;color:#fff}
+.tabs button.on{background:#14100c;color:#fff;border-color:#0a0a0a}
+.logList .raceH{color:#c22e1f;font-weight:800}
+table.score th{background:#14100c;color:#fff;border-bottom:3px solid #0a0a0a}
+table.score th,table.score td{border-bottom:1px solid #ded2ba}
+#finalTable table.score th,#finalTable table.score td{border-bottom-color:var(--line)}
+footer{color:#8f887b}
+@media (prefers-color-scheme: light){
+  :root{--bg:#0a0a0c;--panel:#17171c;--panel2:#20202a;--ink:#f7f3ea;--muted:#c0b9a8;--line:#3b3b45}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -119,7 +218,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:10px}
 <section id="scr-home" class="screen active">
   <div class="hero">
     <div class="tag">BOARD GAME ĐUA PHÉP THUẬT · 4 MAP · 72 NHÂN VẬT</div>
-    <h1>🏁 Magical Athlete</h1>
+    <h1 class="logo">🏁 Magical Athlete</h1>
+    <div class="rainbowBar" aria-hidden="true"></div>
     <p>Game phát ngẫu nhiên cho mỗi người 4 nhân vật (không trùng nhau), chọn 1 map duy nhất cho cả ván 4 chặng, mỗi chặng bí mật chọn 1 người chưa dùng rồi lật cùng lúc. Tung xúc xắc và dùng năng lực “phá game” để về nhất — chặng sau điểm cao hơn chặng trước, giữ át chủ bài cho cuối ván!</p>
   </div>
   <div class="row center" style="margin:10px 0">
@@ -395,7 +495,13 @@ document.addEventListener("click",e=>{ const v=e.target.closest("[data-view]"); 
 function showRacer(id){ const r=RACERS[id]; openModal('<h2>'+esc(r.name)+'</h2><img class="cardArtFull" src="'+r.img+'" alt="Thẻ nhân vật gốc '+esc(r.name)+'"><p><span class="tag">'+esc(r.power)+'</span> <span class="pill">Bộ '+esc(r.set)+'</span></p><p style="line-height:1.6">'+esc(r.text)+'</p><div class="row"><button data-act="close">Đóng</button>'+(window._racePick?'<button class="primary" data-act="pick" data-arg="'+id+'">🏁 Chọn đua chặng này</button>':"")+'</div>'); }
 function openDex(){ window._racePick=false; openModal('<h2>🔍 Tra cứu 72 nhân vật</h2><input class="search" id="dexSearch" type="text" placeholder="Tìm theo tên / năng lực…"><div class="racerGrid" id="dexGrid">'+RACERS.map(racerCardHTML).join("")+'</div><div class="row" style="margin-top:10px"><button data-act="close">Đóng</button></div>',true); const inp=document.getElementById("dexSearch"); inp.addEventListener("input",()=>{ const q=inp.value.toLowerCase(); document.getElementById("dexGrid").innerHTML=RACERS.filter(r=>(r.name+" "+r.power+" "+r.text).toLowerCase().includes(q)).map(racerCardHTML).join(""); }); }
 function openLog(){ if(!G){ openModal("<h2>📜 Nhật ký & điểm</h2><p>Chưa vào ván nào.</p><button data-act=\"close\">Đóng</button>"); return; } openModal('<h2>📜 Bàn chơi</h2><div class="tabs"><button id="tabLog" class="on">Nhật ký</button><button id="tabScore">Cộng điểm</button></div><div id="logPane"><div class="logList">'+raceLogHTML()+'</div></div><div id="scorePane" style="display:none">'+scoreTableHTML()+'</div><div class="row" style="margin-top:10px"><button data-act="close">Đóng</button></div>',true); document.getElementById("tabLog").onclick=()=>{document.getElementById("logPane").style.display="";document.getElementById("scorePane").style.display="none";document.getElementById("tabLog").classList.add("on");document.getElementById("tabScore").classList.remove("on");}; document.getElementById("tabScore").onclick=()=>{document.getElementById("logPane").style.display="none";document.getElementById("scorePane").style.display="";document.getElementById("tabScore").classList.add("on");document.getElementById("tabLog").classList.remove("on");}; }
-function scoreTableHTML(){ if(!G)return ""; const owners=(G.owners||G.players).filter(p=>!p.isExtra); let rows=owners.map(p=>"<tr><td><b style='color:"+p.color+"'>●</b> "+esc(p.name)+"</td><td>"+p.racePts[0]+"</td><td>"+p.racePts[1]+"</td><td>"+p.racePts[2]+"</td><td>"+p.racePts[3]+"</td><td><span class='chip g'>🥇 "+p.chips.g+"</span><span class='chip s'>🥈 "+p.chips.s+"</span><span class='chip b'>● "+p.chips.b+"</span></td><td><b>"+p.score+"</b></td></tr>").join(""); return '<table class="score"><tr><th>Người chơi</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>Chip</th><th>Tổng</th></tr>'+rows+"</table><p class='small'>Điểm nhất/nhì mỗi chặng: C1 5/3 · C2 6/4 · C3 7/5 · C4 8/6. Chip đồng gồm điểm lẻ từ ô sao và năng lực. Quân phụ Re-Runner cộng điểm vào chủ sở hữu.</p>"; }
+/* Chip điểm vật lý của bộ gốc, vẽ lại bằng SVG: cúp vàng (hạng 1) · rosette bạc (hạng 2) · xu đồng (điểm phụ) */
+const CHIP_ICONS={
+g:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h10V7a5 5 0 0 1-10 0V2.5z" fill="#f2b705" stroke="#6e4d00" stroke-width="1.4"/><path d="M7 3.8H4.2a3.1 3.1 0 0 0 3 4.4M17 3.8h2.8a3.1 3.1 0 0 1-3 4.4" fill="none" stroke="#6e4d00" stroke-width="1.4"/><path d="M12 7l.75 1.55 1.7.25-1.23 1.2.29 1.7L12 10.9l-1.51.8.29-1.7-1.23-1.2 1.7-.25L12 7z" fill="#fff6d8"/><path d="M12 12v2.6M9.8 20.8h4.4M10.4 14.6h3.2l.6 6.2H9.8l.6-6.2z" fill="#f2b705" stroke="#6e4d00" stroke-width="1.2"/></svg>',
+s:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.8L6.4 21l3.3-1.9L12 21.4l.4-6.9z" fill="#8b98a5" stroke="#5d6a76" stroke-width="1.1"/><path d="M15.4 13.8L17.6 21l-3.3-1.9L12 21.4l-.4-6.9z" fill="#a7b2bd" stroke="#5d6a76" stroke-width="1.1"/><circle cx="12" cy="9.5" r="6.4" fill="#c9d2dc" stroke="#5d6a76" stroke-width="1.4"/><circle cx="12" cy="9.5" r="3.6" fill="#eef2f6" stroke="#5d6a76" stroke-width="1.1"/><path d="M12 7.2l.68 1.4 1.54.22-1.11 1.08.26 1.53L12 10.7l-1.37.72.26-1.53-1.11-1.08 1.54-.22L12 7.2z" fill="#8b98a5"/></svg>',
+b:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="#c97b3f" stroke="#7c4517" stroke-width="1.6"/><circle cx="12" cy="12" r="5.7" fill="none" stroke="#7c4517" stroke-width="1.2"/><path d="M12 8.4l1.05 2.15 2.37.34-1.72 1.67.41 2.36L12 13.8l-2.11 1.12.41-2.36-1.72-1.67 2.37-.34L12 8.4z" fill="#7c4517"/></svg>'};
+function chipSetHTML(p){ return '<span class="chip g" title="Chip vàng — số lần về nhất">'+CHIP_ICONS.g+p.chips.g+'</span><span class="chip s" title="Chip bạc — số lần về nhì">'+CHIP_ICONS.s+p.chips.s+'</span><span class="chip b" title="Chip đồng — điểm phụ (ô sao, năng lực)">'+CHIP_ICONS.b+p.chips.b+'</span>'; }
+function scoreTableHTML(){ if(!G)return ""; const owners=(G.owners||G.players).filter(p=>!p.isExtra); let rows=owners.map(p=>"<tr><td><b style='color:"+p.color+"'>●</b> "+esc(p.name)+"</td><td>"+p.racePts[0]+"</td><td>"+p.racePts[1]+"</td><td>"+p.racePts[2]+"</td><td>"+p.racePts[3]+"</td><td>"+chipSetHTML(p)+"</td><td><b>"+p.score+"</b></td></tr>").join(""); return '<table class="score"><tr><th>Người chơi</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>Chip</th><th>Tổng</th></tr>'+rows+"</table><p class='small'>Điểm nhất/nhì mỗi chặng: C1 5/3 · C2 6/4 · C3 7/5 · C4 8/6. Chip đồng gồm điểm lẻ từ ô sao và năng lực. Quân phụ Re-Runner cộng điểm vào chủ sở hữu.</p>"; }
 function openHow(){ openModal('<h2>📖 Hướng dẫn chơi Magical Athlete</h2><div style="line-height:1.6;max-height:65vh;overflow-y:auto">'
 +'<h3>🎯 Mục tiêu</h3><p>Đua 4 chặng trên <b>1 map duy nhất</b> đã chọn. Sau 4 chặng, tổng điểm cao nhất thắng.</p>'
 +'<h3>🎴 Phát đội ngẫu nhiên</h3><p>Không draft. Game xáo pool đã chọn (chỉ Gốc 36 / chỉ Second Wind 36 / gộp 72) và <b>phát ngẫu nhiên cho mỗi người 4 nhân vật, không trùng nhau</b> giữa các người chơi — đó là đội của bạn cho cả ván. Trước mỗi chặng, mỗi người <b>tự chọn bí mật 1 nhân vật chưa dùng</b> trong đội rồi lật cùng lúc — mỗi nhân vật chỉ đua đúng 1 chặng, không chọn trùng; tới chặng 4 bạn dùng nhân vật cuối cùng còn lại. Tay bài của người khác luôn ẩn cho tới khi họ lật nhân vật ra chặng.</p>'
@@ -462,7 +568,7 @@ function renderBoard(){ if(!G)return; const m=MAPS[G.map]; const pos=boardPosFor
  renderPlayersBar();
  try{ hostBroadcast(); }catch(e){}
 }
-function renderPlayersBar(){ if(!G)return; const bar=document.getElementById("playersBar"); bar.innerHTML=G.players.map(p=>'<div class="pcard'+(G.turn===p.idx&&!p.finished&&!p.eliminated?" turn":"")+'" data-pcard="'+p.idx+'"><div class="nm"><span style="color:'+p.color+'">●</span> '+esc(p.name)+' — <b>'+p.score+' điểm</b></div><div class="small">'+(p.racer?('<img class="chipFace" src="'+p.racer.img+'" alt="">'+"<b>"+esc(p.racer.name)+"</b> · "+esc(p.racer.power)):"—")+(p.tripped?" · 💤 Đang ngã":"")+(p.eliminated?" · ❌ Bị loại":"")+(p.finished?" · 🏁 Về thứ "+p.finished:"")+(p.pos!==undefined&&!p.finished&&!p.eliminated?" · Ô "+p.pos:"")+'</div><div><span class="chip g">🥇 '+p.chips.g+'</span><span class="chip s">🥈 '+p.chips.s+'</span><span class="chip b">● '+p.chips.b+'</span></div></div>').join(""); bar.querySelectorAll("[data-pcard]").forEach(c=>c.addEventListener("click",()=>{ const p=G.players[+c.dataset.pcard]; if(p.racer)showRacer(p.racer.id); })); }
+function renderPlayersBar(){ if(!G)return; const bar=document.getElementById("playersBar"); bar.innerHTML=G.players.map(p=>'<div class="pcard'+(G.turn===p.idx&&!p.finished&&!p.eliminated?" turn":"")+'" data-pcard="'+p.idx+'"><div class="nm"><span style="color:'+p.color+'">●</span> '+esc(p.name)+' — <b>'+p.score+' điểm</b></div><div class="small">'+(p.racer?('<img class="chipFace" src="'+p.racer.img+'" alt="">'+"<b>"+esc(p.racer.name)+"</b> · "+esc(p.racer.power)):"—")+(p.tripped?" · 💤 Đang ngã":"")+(p.eliminated?" · ❌ Bị loại":"")+(p.finished?" · 🏁 Về thứ "+p.finished:"")+(p.pos!==undefined&&!p.finished&&!p.eliminated?" · Ô "+p.pos:"")+'</div><div>'+chipSetHTML(p)+'</div></div>').join(""); bar.querySelectorAll("[data-pcard]").forEach(c=>c.addEventListener("click",()=>{ const p=G.players[+c.dataset.pcard]; if(p.racer)showRacer(p.racer.id); })); }
 
 /* ================= GAME FLOW ================= */
 document.getElementById("btnStart").onclick=()=>{ ac(); startGame(); };
