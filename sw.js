@@ -1,6 +1,6 @@
 /* Magical Athlete — service worker: cache trang + tài nguyên cùng origin để chơi offline (chế độ với máy).
    File này phải nằm cạnh index.html ở thư mục gốc để scope bao trùm toàn bộ game. */
-const CACHE = "magical-athlete-v1";
+const CACHE = "magical-athlete-v2";
 const CORE = ["./", "./index.html"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
